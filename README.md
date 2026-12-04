@@ -1,5 +1,8 @@
 # ClipZen
 
+[![Tests](https://github.com/LazimSarwar/ClipZen/actions/workflows/test.yml/badge.svg)](https://github.com/LazimSarwar/ClipZen/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A self-hosted web app that saves video or audio from sites supported by
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) and turns speech into text with
 [Whisper](https://github.com/openai/whisper). Everything runs on your own computer.
