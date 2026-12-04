@@ -53,10 +53,14 @@ Open <http://localhost:3000>.
 
 ```bash
 docker build -t clipzen .
-docker run --rm -p 127.0.0.1:3000:3000 clipzen
+docker run --rm -p 127.0.0.1:3000:3000 -v clipzen-models:/home/node/.cache/whisper clipzen
 ```
 
-Add `--build-arg WITH_WHISPER=0` to build a much smaller image without transcription.
+The `clipzen-models` volume keeps the Whisper model (about 140 MB for `base`) between runs,
+so it downloads only once.
+
+The full image is about 4 GB, mostly PyTorch for Whisper. Add
+`--build-arg WITH_WHISPER=0` to build a much smaller image without transcription.
 Rebuild the image now and then: YouTube changes often and needs a recent yt-dlp.
 
 ## Configuration
