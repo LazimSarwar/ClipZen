@@ -13,6 +13,19 @@ A self-hosted web app that saves video or audio from sites supported by
 > ClipZen is a local interface for yt-dlp, ffmpeg and Whisper. It does not bypass DRM,
 > and it is not meant to be run as a public website. See [Responsible use](#responsible-use).
 
+![ClipZen: download panel with video details and quality options, and a finished transcript](docs/images/clipzen-app.png)
+
+<details>
+<summary>Landing page</summary>
+
+![ClipZen landing page](docs/images/clipzen-landing.png)
+
+</details>
+
+<sub>Screenshots show <a href="https://peach.blender.org/">Big Buck Bunny</a> © Blender Foundation
+(<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and a transcript of a
+clip recorded for this demo.</sub>
+
 ## Requirements
 
 | Tool | Version | Notes |

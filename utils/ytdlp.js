@@ -217,7 +217,13 @@ async function getVideoInfo(url) {
     }
 
     const formats = (data.formats || [])
-      .filter((f) => f.vcodec !== "none" && f.acodec !== "none")
+      // Formats with both video and audio. Some sites omit codec details, so a
+      // known height also counts as video; audio-only file types never do.
+      .filter((f) =>
+        (f.vcodec ? f.vcodec !== "none" : !!f.height) &&
+        f.acodec !== "none" &&
+        !/^(m4a|mp3|aac|opus|ogg|oga|wav|flac|weba)$/i.test(f.ext || "")
+      )
       .map((f) => ({
         format_id:  f.format_id,
         ext:        f.ext,
