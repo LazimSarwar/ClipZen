@@ -1,0 +1,30 @@
+{
+  "name": "clipzen",
+  "version": "1.0.0",
+  "description": "Self-hosted web app to download video/audio with yt-dlp and transcribe it locally with Whisper",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.1.5",
+    "multer": "^1.4.5-lts.1"
+  },
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "yt-dlp",
+    "whisper",
+    "transcription",
+    "subtitles",
+    "self-hosted",
+    "ffmpeg"
+  ]
+}

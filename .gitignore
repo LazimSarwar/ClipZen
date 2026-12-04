@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets and logins: never commit these
+.env
+.env.*
+!.env.example
+cookies*.txt
+*.cookies
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Media produced while testing
+*.mp4
+*.mp3
+*.m4a
+*.webm
+*.wav

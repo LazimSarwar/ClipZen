@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipZen — Download & Transcribe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particles canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="logo-hex"></div>
+        <span class="logo-letter">C</span>
+      </div>
+      <span class="logo-text">Clip<span class="logo-accent">Zen</span></span>
+    </div>
+    <nav class="header-nav">
+    </nav>
+  </header>
+
+  <!-- Main two-column layout -->
+  <main class="main">
+
+    <!-- LEFT PANEL: Download -->
+    <section class="panel" id="downloadPanel">
+      <div class="panel-header">
+        <div class="panel-icon-wrap download-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="panel-title">Download</h2>
+          <p class="panel-sub">Video or audio from any platform</p>
+        </div>
+      </div>
+
+      <!-- Source toggle -->
+      <div class="source-toggle">
+        <button class="source-btn active" id="dlUrlBtn" data-source="url">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+          </svg>
+          From URL
+        </button>
+      </div>
+
+      <!-- URL input section -->
+      <div class="dl-source-section" id="dlUrlSection">
+        <div class="field-group">
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            <input type="url" id="videoUrl" class="field-input" placeholder="Paste video URL here..." autocomplete="off" spellcheck="false" />
+            <button class="field-clear" id="clearBtn">✕</button>
+          </div>
+        </div>
+        <div class="platform-row">
+          <span class="plat-chip">YouTube</span>
+          <span class="plat-chip">Instagram</span>
+          <span class="plat-chip">Facebook</span>
+          <span class="plat-chip">TikTok</span>
+          <span class="plat-chip">Twitter/X</span>
+          <span class="plat-chip">+1000 more</span>
+        </div>
+        <button class="primary-btn fetch-btn" id="fetchBtn">
+          <span class="btn-label">Fetch Video</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- File input section (hidden by default) -->
+      <div class="dl-source-section hidden" id="dlFileSection">
+        <div class="drop-zone" id="dlDropZone">
+          <input type="file" id="dlFileInput" class="file-hidden" accept=".mp4,.mkv,.webm,.mov,.avi,.m4v,.flv" />
+          <div class="drop-inner" id="dlDropInner">
+            <div class="drop-anim">
+              <div class="drop-circle"></div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="drop-text">Drop a video file or <button class="inline-link" id="dlBrowseBtn">browse</button></p>
+            <p class="drop-hint">MP4, MKV, WEBM, MOV — up to 2GB</p>
+          </div>
+          <div class="file-chosen hidden" id="dlFileChosen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 12l3 3 5-5"/></svg>
+            <div class="file-chosen-info">
+              <span class="file-chosen-name" id="dlFileName">—</span>
+              <span class="file-chosen-size" id="dlFileSize">—</span>
+            </div>
+            <button class="file-remove" id="dlFileRemove">✕</button>
+          </div>
+        </div>
+        <button class="primary-btn" id="processFileBtn" disabled>
+          <span class="btn-label">Process File</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Loading state -->
+      <div class="panel-status hidden" id="dlLoading">
+        <div class="zen-loader">
+          <div class="zen-ring r1"></div>
+          <div class="zen-ring r2"></div>
+          <div class="zen-ring r3"></div>
+          <div class="zen-dot"></div>
+        </div>
+        <p class="status-text" id="dlLoadingText">Fetching your video...</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="panel-status hidden" id="dlError">
+        <div class="error-glyph">✕</div>
+        <p class="error-text" id="dlErrorText">Something went wrong.</p>
+        <button class="ghost-btn" id="dlRetryBtn">Try again</button>
+      </div>
+
+      <!-- Video info result -->
+      <div class="hidden" id="videoResult">
+        <div class="video-card">
+          <div class="video-thumb-wrap" id="thumbWrap">
+            <img id="videoThumb" src="" alt="" class="video-thumb" />
+            <div class="thumb-play">▶</div>
+          </div>
+          <div class="video-info">
+            <span class="video-platform" id="videoPlatform">—</span>
+            <h3 class="video-name" id="videoName">—</h3>
+            <div class="video-meta-row">
+              <span id="videoUploader">—</span>
+              <span id="videoDuration">—</span>
+              <span id="videoViews">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Format type choice -->
+        <div class="choice-label">Output format</div>
+        <div class="output-type-row">
+          <button class="type-btn active" id="typeVideoBtn" data-type="video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/>
+            </svg>
+            Video
+          </button>
+          <button class="type-btn" id="typeAudioBtn" data-type="audio">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+            Audio
+          </button>
+        </div>
+
+        <!-- Format quality grid -->
+        <div class="choice-label" id="qualityLabel">Quality</div>
+        <div class="format-grid" id="formatGrid"></div>
+
+        <button class="primary-btn download-primary-btn" id="downloadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="btn-label">Download</span>
+        </button>
+
+        <!-- Download progress -->
+        <div class="dl-progress hidden" id="dlProgress">
+          <div class="dl-progress-bar"><div class="dl-progress-fill indeterminate" id="dlProgressFill"></div></div>
+          <p class="dl-progress-text" id="dlProgressText">Preparing download...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="panel-divider">
+      <div class="divider-line"></div>
+      <div class="divider-node"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- RIGHT PANEL: Transcribe -->
+    <section class="panel" id="transcribePanel">
+      <div class="panel-header">
+        <div class="panel-icon-wrap transcribe-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="panel-title">Transcribe</h2>
+          <p class="panel-sub">Speech to text in 99 languages</p>
+        </div>
+      </div>
+
+      <!-- Source toggle -->
+      <div class="source-toggle">
+        <button class="source-btn active" id="trUrlBtn" data-source="url">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+          </svg>
+          From URL
+        </button>
+        <button class="source-btn" id="trFileBtn" data-source="file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Local File
+        </button>
+      </div>
+
+      <!-- Transcribe URL section -->
+      <div class="tr-source-section" id="trUrlSection">
+        <div class="field-group">
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            <input type="url" id="transcribeUrl" class="field-input" placeholder="Paste video/audio URL..." autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+        <button class="primary-btn transcribe-primary-btn" id="transcribeUrlBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+          <span class="btn-label">Start Transcription</span>
+        </button>
+      </div>
+
+      <!-- Transcribe file section -->
+      <div class="tr-source-section hidden" id="trFileSection">
+        <div class="drop-zone" id="trDropZone">
+          <input type="file" id="trFileInput" class="file-hidden"
+            accept=".mp3,.mp4,.m4a,.wav,.ogg,.flac,.webm,.mkv,.mov,.avi,.aac,.opus" />
+          <div class="drop-inner" id="trDropInner">
+            <div class="drop-anim">
+              <div class="drop-circle"></div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="drop-text">Drop audio/video file or <button class="inline-link" id="trBrowseBtn">browse</button></p>
+            <p class="drop-hint">MP3, MP4, WAV, FLAC, M4A, OGG — up to 500MB</p>
+          </div>
+          <div class="file-chosen hidden" id="trFileChosen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 12l3 3 5-5"/></svg>
+            <div class="file-chosen-info">
+              <span class="file-chosen-name" id="trFileName">—</span>
+              <span class="file-chosen-size" id="trFileSize">—</span>
+            </div>
+            <button class="file-remove" id="trFileRemove">✕</button>
+          </div>
+        </div>
+        <button class="primary-btn transcribe-primary-btn" id="transcribeFileBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+          <span class="btn-label">Transcribe File</span>
+        </button>
+      </div>
+
+      <!-- Transcribing state -->
+      <div class="panel-status hidden" id="trLoading">
+        <div class="zen-loader">
+          <div class="zen-ring r1"></div>
+          <div class="zen-ring r2"></div>
+          <div class="zen-ring r3"></div>
+          <div class="zen-dot"></div>
+        </div>
+        <p class="status-text" id="trLoadingText">Transcribing your audio...</p>
+        <div class="tr-log" id="trLog"></div>
+      </div>
+
+      <!-- Transcript result -->
+      <div class="transcript-result hidden" id="transcriptResult">
+        <div class="transcript-toolbar">
+          <div class="transcript-tabs">
+            <button class="tr-tab active" data-view="plain">Plain Text</button>
+            <button class="tr-tab" data-view="srt" id="srtTabBtn" style="display:none">SRT</button>
+          </div>
+          <div class="transcript-actions">
+            <button class="ghost-btn small" id="copyBtn">⎘ Copy</button>
+            <button class="ghost-btn small" id="dlTxtBtn">↓ TXT</button>
+            <button class="ghost-btn small" id="dlSrtBtn" style="display:none">↓ SRT</button>
+          </div>
+        </div>
+        <pre class="transcript-text" id="transcriptText"></pre>
+      </div>
+
+      <!-- Transcribe error -->
+      <div class="panel-status hidden" id="trError">
+        <div class="error-glyph">✕</div>
+        <p class="error-text" id="trErrorText">Transcription failed.</p>
+        <button class="ghost-btn" id="trRetryBtn">Try again</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 ClipZen. All Rights Reserved. Zero Data Retention Policy.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

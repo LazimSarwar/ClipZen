@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+.env.*
+!.env.example
+cookies*.txt
+*.log
+*.mp4
+*.mp3
